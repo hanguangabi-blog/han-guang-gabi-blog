@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <meta name="description" content="寒光嘎逼的文字角落。關於藥學、法律、心理學，以及生活裡值得留下的思考。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="寒光嘎逼｜文字與思考的角落" />
+  <meta property="og:description" content="以文字保存思考，用閱讀靠近世界。" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>寒光嘎逼｜文字與思考的角落</title>
+  <script src="./posts.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="開啟分類選單" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="./" aria-label="寒光嘎逼，回首頁">
+        <span class="brand-icon" aria-hidden="true">✳</span>
+        <span class="brand-text">寒光嘎逼</span>
+        <span class="brand-roman">HAN GUANG GA BI</span>
+      </a>
+      <div class="header-actions">
+        <button id="donate-button" class="donate-button" type="button" aria-label="贊助寒光嘎逼的創作">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h13v6a6.5 6.5 0 0 1-13 0V9ZM18 10h1a3 3 0 0 1 0 6h-1M8 3v3M13 3v3"/></svg>
+          <span>Donate <span class="donate-zh">贊助</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <div class="site-shell">
+    <aside id="sidebar" class="sidebar" aria-label="網站分類與資訊">
+      <div class="sidebar-top">
+        <p class="eyebrow">READ &amp; REFLECT</p>
+        <p class="sidebar-intro">那些值得反覆思考的事，<br>都值得好好寫下。</p>
+      </div>
+      <nav class="category-nav" aria-label="文章分類">
+        <p class="nav-label">探索分類 <span>EXPLORE</span></p>
+        <div id="category-list" class="category-list"></div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-rule"></div>
+        <p class="sidebar-caption">「在知識裡追問答案，<br>在日常裡保存感受。」</p>
+        <p class="sidebar-note">一個關於知識、觀察與生活的文字角落。</p>
+      </div>
+    </aside>
+    <main id="main-content" class="main-content" tabindex="-1" aria-live="polite"></main>
+  </div>
+  <footer class="site-footer">
+    <span>© <span id="current-year"></span> 寒光嘎逼</span>
+    <span>WORDS, THOUGHTS &amp; A LITTLE COFFEE.</span>
+  </footer>
+  <dialog id="donate-dialog" class="donate-dialog" aria-labelledby="donate-dialog-title">
+    <button type="button" class="dialog-close" id="close-dialog" aria-label="關閉贊助說明">×</button>
+    <div class="dialog-symbol" aria-hidden="true">☕</div>
+    <h2 id="donate-dialog-title">謝謝你想支持創作</h2>
+    <p>贊助連結尚未設定。站長只要在 <code>posts.js</code> 的 <code>donationUrl</code> 貼上自己的 Portaly、綠界或其他收款網址，這顆 Donate 按鈕就會直接開啟付款頁面。</p>
+    <button type="button" class="dialog-confirm" id="dialog-confirm">我知道了</button>
+  </dialog>
+</body>
+</html>
