@@ -1,0 +1,22 @@
+# 寒光嘎逼：網站設定。收款網址和網站介紹在這裡修改。
+title: "寒光嘎逼"
+description: "藥學、法律、心理學，與那些值得反覆思考的日常。"
+url: "https://hanguangabi-blog.github.io"
+baseurl: "/han-guang-gabi-blog"
+timezone: Asia/Taipei
+markdown: kramdown
+kramdown:
+  input: GFM
+permalink: /articles/:title/
+future: true
+blog:
+  site_name: "寒光嘎逼"
+  tagline: "讓知識成為光，讓文字留下溫度。"
+  description: "藥學、法律、心理學，與那些值得反覆思考的日常。"
+  donation_url: "" # 完成收款平台申請後填入 https:// 開頭的網址
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

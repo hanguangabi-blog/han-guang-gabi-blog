@@ -1,0 +1,13 @@
+# 如需新增分類，在下方追加同樣格式的一組資料
+- id: pharmacy
+  name: 藥學
+  english: PHARMACY
+  mark: 藥
+- id: law
+  name: 法律
+  english: LAW
+  mark: 法
+- id: psychology
+  name: 心理學
+  english: PSYCHOLOGY
+  mark: 心

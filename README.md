@@ -1,2 +1,55 @@
 # han-guang-gabi-blog
 夢想是成為小說家、以及做出像《夏日大作戰》中的虛擬遊戲「OZ」 綜合考量後以上都太難達成，決定目前先每天分享一則生活中學到的事，希望關注我的可以隨著我一起成長！可以買杯咖啡支持我！
+
+## 寒光嘎逼：文章發布教學（Markdown + Jekyll）
+
+網站：https://hanguangabi-blog.github.io/han-guang-gabi-blog/
+
+**從現在起，一篇文章只要新增一個 Markdown 檔案，不必修改 HTML 或 JavaScript。** GitHub Pages 會在你提交後自動建置文章清單和全文。既有首頁、手機選單與 Donate 按鈕維持原狀。四篇既有文章只是示範內容。
+
+### 發表文章
+
+1. 開啟 [`_posts` 資料夾](https://github.com/hanguangabi-blog/han-guang-gabi-blog/tree/main/_posts)。
+2. 點 **Add file → Create new file**，使用檔名 `YYYY-MM-DD-英文標題.md`，例如 `2026-12-06-my-first-story.md`。檔名中的英文標題請用小寫英文、數字和連字號，不要和現有文章重複。
+3. 複製下方範本，把標題、日期、分類、摘要和文章內容換成自己的文字。
+4. 按 **Commit changes**。網站會重新建置，首頁會自動新增預覽卡片，點進去就能閱讀全文。
+
+```markdown
+---
+title: "我的第一篇文章"
+date: 2026-12-06 12:00:00 +0800
+categories:
+  - pharmacy
+summary: "這裡填寫首頁預覽摘要。"
+tags:
+  - 藥學
+  - 學習心得
+---
+
+這裡是文章第一段。
+
+## 小標題
+
+這裡是第二段，可以使用 **粗體**、*斜體*、條列清單及表格。
+
+> 想留下的一段話。
+```
+
+分類代碼：`pharmacy`＝藥學、`law`＝法律、`psychology`＝心理學。每篇文章目前請填入其中一個分類代碼。新增分類修改 `_data/categories.yml`。
+
+文章日期建議寫明 `+0800`（台灣時間）。如要儲存草稿，在 `_drafts` 建立檔案；**草稿不會公開**。已提供 [`_drafts/文章範本.md`](./_drafts/文章範本.md) 作為複製起點。
+
+### 圖片及內容編輯
+
+把圖片放進網站根目錄的 `images/`，Markdown 內使用 `![替代文字](images/圖片名稱.jpg)`。目前首頁以 `?post=英文標題` 顯示全文；Jekyll 同時產生獨立文章網址 `/articles/英文標題/`。修改已發表文章時，直接修改原來的 `_posts/*.md` 檔案，保留檔名以免舊連結失效。
+
+**其他設定：**
+- 網站名稱、簡介和 Donate 網址：`_config.yml` 裡的 `blog`。
+- 分類名稱和卡片裝飾文字：`_data/categories.yml`。
+- `posts.js` 由 Jekyll 自動生成，請不要手動新增文章到裡面。
+- 要隱藏已發布文章，在該檔案的 YAML 開頭加上 `published: false`。
+- 已部署的網站不會有密碼管理後台，文章由 GitHub 儲存庫維護。不要將私密資料、付款金鑰或未授權內容放進公開儲存庫。
+
+### 交給 ChatGPT 發表
+
+在已連接 GitHub 的對話中提供文章標題、分類、正文（可附摘要、標籤、日期），並說「請發布到寒光嘎逼部落格」，我就可以協助新增或更新對應的 `_posts/*.md` 檔案。

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.summary | escape }}">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+  <title>{{ page.title | escape }}｜{{ site.blog.site_name | escape }}</title>
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="寒光嘎逼，回首頁">
+      <span class="brand-icon" aria-hidden="true">✳</span>
+      <span class="brand-text">寒光嘎逼</span>
+      <span class="brand-roman">HAN GUANG GA BI</span>
+    </a>
+    {% if site.blog.donation_url and site.blog.donation_url != "" %}
+    <a class="donate-button" href="{{ site.blog.donation_url | escape }}" target="_blank" rel="noopener noreferrer">☕ Donate 贊助</a>
+    {% else %}
+    <a class="donate-button" href="{{ '/' | relative_url }}">☕ Donate 贊助</a>
+    {% endif %}
+  </div></header>
+  <div class="site-shell">
+    <aside class="sidebar" aria-label="文章分類與資訊">
+      <div class="sidebar-top">
+        <p class="eyebrow">READ &amp; REFLECT</p>
+        <p class="sidebar-intro">那些值得反覆思考的事，<br>都值得好好寫下。</p>
+      </div>
+      <nav class="category-nav" aria-label="文章分類">
+        <p class="nav-label">探索分類 <span>EXPLORE</span></p>
+        <div class="category-list">
+          <a class="category-link" href="{{ '/' | relative_url }}">✦ 全部文章</a>
+          {% assign current_category = page.categories | first %}
+          {% for category in site.data.categories %}
+          <a class="category-link{% if current_category == category.id %} active{% endif %}" href="{{ '/' | relative_url }}?category={{ category.id | url_encode }}">
+            <span class="category-left"><span class="category-icon" aria-hidden="true">{{ category.mark }}</span>{{ category.name }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-rule"></div>
+        <p class="sidebar-caption">「在知識裡追問答案，<br>在日常裡保存感受。」</p>
+      </div>
+    </aside>
+    <main class="main-content" id="main-content">
+      <div class="article-wrap">
+        <a class="back-link" href="{{ '/' | relative_url }}?category={{ page.categories | first | url_encode }}">← 返回分類文章</a>
+        <article class="article">
+          <header class="article-header">
+            <p class="article-overline">
+              {% assign current_category = page.categories | first %}
+              {% for category in site.data.categories %}{% if category.id == current_category %}{{ category.name }}{% endif %}{% endfor %}
+              <span class="article-divider">/</span>
+              <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>
+            </p>
+            <h1>{{ page.title | escape }}</h1>
+            <p class="article-summary">{{ page.summary | escape }}</p>
+            <div class="article-author"><span class="author-avatar" aria-hidden="true">✳</span>
+              <span><strong>寒光嘎逼</strong><small>閱讀文章</small></span>
+            </div>
+          </header>
+          <div class="article-rule" aria-hidden="true"><span>✳</span></div>
+          <div class="article-body">{{ content }}</div>
+          <footer class="article-footer">
+            <div class="article-tags">{% for tag in page.tags %}<span># {{ tag | escape }}</span>{% endfor %}</div>
+            <div class="article-footer-actions"><a href="{{ '/' | relative_url }}">← 回到首頁</a></div>
+          </footer>
+        </article>
+      </div>
+    </main>
+  </div>
+  <footer class="site-footer"><span>© {{ 'now' | date: '%Y' }} 寒光嘎逼</span>
+    <span>WORDS, THOUGHTS &amp; A LITTLE COFFEE.</span></footer>
+</body>
+</html>

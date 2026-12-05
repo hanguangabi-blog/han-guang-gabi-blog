@@ -1,118 +1,25 @@
-/* =====================================================
- * 寒光嘎逼 BLOG：文章與設定只需要編輯這個檔案
- * 修改後直接上傳 GitHub，網站即會更新。
- * 範例文章均標記「示範」，請發布前換成自己的作品。
- * ===================================================== */
-
+---
+layout: none
+---
+/* 由 Jekyll 自動從 _posts/*.md 產生，不必手動編輯文章資料。 */
+/* 網站資訊／Donate：_config.yml；分類：_data/categories.yml。 */
 const BLOG_CONFIG = {
-  siteName: "寒光嘎逼",
-  tagline: "讓知識成為光，讓文字留下溫度。",
-  description: "藥學、法律、心理學，與那些值得反覆思考的日常。",
-
-  // 在 Portaly / 綠界等平台完成收款設定後，將專屬網址填在引號內。
-  // 例如 donationUrl: "https://portaly.cc/YOUR_PAGE"（此處只是格式範例）
-  // 未填時，按鈕會顯示提示，而不會導向虛假的收款頁。
-  donationUrl: "",
-
-  // 新增分類：在此增加一行，並在文章的 category 填對應 id。
-  // mark 是卡片封面的裝飾文字，建議使用一個字。
-  categories: [
-    { id: "pharmacy", name: "藥學", english: "PHARMACY", mark: "藥" },
-    { id: "law", name: "法律", english: "LAW", mark: "法" },
-    { id: "psychology", name: "心理學", english: "PSYCHOLOGY", mark: "心" }
-  ]
+  siteName: {{ site.blog.site_name | jsonify }},
+  tagline: {{ site.blog.tagline | jsonify }},
+  description: {{ site.blog.description | jsonify }},
+  donationUrl: {{ site.blog.donation_url | jsonify }},
+  categories: {{ site.data.categories | jsonify }}
 };
-
 const BLOG_POSTS = [
+{% for post in site.posts %}
   {
-    slug: "sample-pharmacology-reading",
-    title: "從作用機轉開始：讓藥理學更容易理解",
-    category: "pharmacy",
-    date: "2026-12-06",
-    excerpt: "與其背下一長串藥名，不如先從受體、訊息傳遞與作用機轉建立連結。這是一篇示範文章。",
-    tags: ["藥理學", "學習方法", "示範文章"],
-    content: `
-      <p class="lead">這是一篇<strong>示範文章</strong>。請將它改寫成自己的內容，再公開分享。</p>
-      <p>閱讀藥理學（Pharmacology）時，若只記藥名，往往很容易混淆。先理解藥物作用的受體（Receptor）與作用機轉（Mechanism of Action），再去連結臨床用途和不良反應，通常更有系統。</p>
-      <h2>一、從問題而不是答案開始</h2>
-      <p>可以先問自己三個問題：藥物作用在哪裡？它改變了什麼生理訊號？為什麼這種改變能帶來療效？</p>
-      <blockquote>先建立因果關係，再整理需要記住的例外。</blockquote>
-      <h2>二、把相似的藥放在一起</h2>
-      <p>例如同屬某一受體類別的藥物，可以從作用位置、選擇性、用途及副作用比較，而不只是一個一個背。</p>
-      <h2>三、留下自己的整理方式</h2>
-      <p>你可以在這裡新增表格、條列、引用或圖片。此頁為排版展示，不構成醫療建議。</p>
-      <ul><li>先理解：疾病或生理背景。</li><li>再連結：受體與作用機轉。</li><li>最後比較：藥效、應用及風險。</li></ul>
-    `
-  },
-  {
-    slug: "sample-psychology-boundaries",
-    title: "關係裡的界線：理解自己，也尊重他人",
-    category: "psychology",
-    date: "2026-12-04",
-    excerpt: "界線不是把人推開，而是試著說清楚自己的感受、需求與選擇。這是一篇示範文章。",
-    tags: ["人際關係", "自我覺察", "示範文章"],
-    content: `
-      <p class="lead">這是一篇<strong>示範文章</strong>，用來展示心理學類別的文章排版。</p>
-      <p>在人際關係裡，「設立界線」（Setting Boundaries）有時會被誤解為拒絕靠近；其實，界線也可能是讓彼此更清楚如何相處的起點。</p>
-      <h2>先辨認自己的感受</h2>
-      <p>當一件事讓你感到不舒服，可以先停下來確認：我正在感受什麼？我在意的是什麼？我希望接下來怎麼做？</p>
-      <blockquote>清楚地表達，不代表必須用強硬的方式說話。</blockquote>
-      <h2>練習用具體的語句溝通</h2>
-      <p>比起猜測別人的意圖，試著說出可觀察的行為與自己的需要，也許更容易開啟對話。</p>
-      <p>這裡提供一般資訊與閱讀靈感，不取代專業心理諮商。</p>
-    `
-  },
-  {
-    slug: "sample-law-digital-rights",
-    title: "在數位生活裡，讀懂自己的權利",
-    category: "law",
-    date: "2026-12-02",
-    excerpt: "從平台服務條款、資料使用到日常網路交易，試著把看似遙遠的法律拉回生活。這是一篇示範文章。",
-    tags: ["數位生活", "法律入門", "示範文章"],
-    content: `
-      <p class="lead">這是一篇<strong>示範文章</strong>，並非針對任何具體案件提供法律意見。</p>
-      <p>我們每天使用的網站、應用程式及線上服務，背後都可能涉及使用者協議、隱私政策與消費者權益。</p>
-      <h2>為什麼要看服務條款？</h2>
-      <p>條款可能規範資料如何被蒐集、服務中斷時的責任，以及訂閱或解約的方式。理解這些文字，有助於做出更有資訊基礎的選擇。</p>
-      <h2>先確認適用的法規與日期</h2>
-      <p>法律會隨時間修正。寫作法律主題時，建議附上官方法規來源與查詢日期，並區分一般資訊和個案建議。</p>
-      <blockquote>好的法律閱讀，不只在找結論，也在理解結論成立的條件。</blockquote>
-    `
-  },
-  {
-    slug: "sample-study-notes",
-    title: "少一點重複抄寫，多一點真正記住",
-    category: "pharmacy",
-    date: "2026-11-29",
-    excerpt: "關於複習、比較與主動回想的幾個小方法。讓筆記成為思考的工具，而不只是漂亮的收藏。示範文章。",
-    tags: ["筆記術", "主動回想", "示範文章"],
-    content: `
-      <p class="lead">這篇<strong>示範文章</strong>展示適合較長篇知識筆記的文章形式。</p>
-      <p>整理筆記時，真正重要的或許不是寫得多完整，而是下次看到問題時，能不能在沒有提示的情況下說出關鍵。</p>
-      <h2>比較，比堆疊更容易抓到重點</h2>
-      <p>遇到作用相似的藥物或容易混淆的定義，可以先列出共同點，再找出影響選擇的關鍵差異。</p>
-      <h2>把標題改成問題</h2>
-      <ul><li>這個概念的核心定義是什麼？</li><li>它和相似概念有何不同？</li><li>遇到什麼情境時應想到它？</li></ul>
-      <p>讀完後試著闔上筆記回答一次，比反覆重讀更能檢查自己是否理解。</p>
-    `
-  }
+    slug: {{ post.slug | jsonify }},
+    title: {{ post.title | jsonify }},
+    category: {{ post.categories | first | jsonify }},
+    date: {{ post.date | date: "%Y-%m-%d" | jsonify }},
+    excerpt: {{ post.summary | jsonify }},
+    tags: {{ post.tags | jsonify }},
+    content: {{ post.content | markdownify | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
 ];
-
-/*
-新增文章範本：複製下方格式，貼入 BLOG_POSTS 的 [ ... ] 裡。
-每篇之間用逗號隔開；slug 請使用不重複的英文及連字號。
-
-{
-  slug: "my-new-article",
-  title: "我的新文章",
-  category: "psychology",
-  date: "2026-12-06",
-  excerpt: "首頁上顯示的文章摘要。",
-  tags: ["心得", "心理學"],
-  content: `
-    <p>這裡是第一段。</p>
-    <h2>小標題</h2>
-    <p>這裡是第二段，可以使用 <strong>粗體</strong>。</p>
-  `
-},
-*/
