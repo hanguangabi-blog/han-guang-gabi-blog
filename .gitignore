@@ -1,0 +1,6 @@
+# Private drafts do not belong in this public blog repository
+_drafts/
+*.private.md
+*.secret
+.env
+.env.*
