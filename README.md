@@ -5,7 +5,7 @@
 
 網站：https://hanguangabi-blog.github.io/han-guang-gabi-blog/
 
-**從現在起，一篇文章只要新增一個 Markdown 檔案，不必修改 HTML 或 JavaScript。** GitHub Pages 會在你提交後自動建置文章清單和全文。既有首頁、手機選單與 Donate 按鈕維持原狀。四篇既有文章只是示範內容。
+**從現在起，一篇文章只要新增一個 Markdown 檔案，不必修改 HTML 或 JavaScript。** GitHub Pages 會在你提交後自動建置文章清單和全文。既有首頁、手機選單與 Donate 按鈕維持原狀。公開部落格僅顯示已正式發布的文章；示範文章已移至私人草稿庫。
 
 ### 發表文章
 
