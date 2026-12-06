@@ -10,3 +10,69 @@
 .donate-dialog{max-width:390px;border:1px solid var(--line);border-radius:15px;padding:34px;background:#fffefa;color:var(--ink);box-shadow:0 20px 90px #0002}.donate-dialog::backdrop{background:#17251b77}.donate-dialog h2{font:600 23px var(--serif)}.donate-dialog p{font-size:13px;line-height:2;color:#717a71}.donate-dialog code{font-size:12px;color:#57745e}.dialog-symbol{font-size:32px;color:#7b9a80}.dialog-close{position:absolute;right:16px;top:10px;border:0;background:none;font-size:28px;color:#888}.dialog-confirm{background:#657d69;color:#fff;border:0;border-radius:8px;padding:8px 20px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 @media(max-width:1000px){.header-inner{padding:0 30px}.site-shell{gap:29px;padding:36px 28px;grid-template-columns:200px minmax(0,1fr)}.sidebar{padding-right:16px}.post-grid{gap:17px}.card-info{padding:18px}.card-art{height:150px}}
 @media(max-width:700px){.site-header{height:65px}.header-inner{padding:0 15px;gap:8px}.menu-toggle{display:grid;place-items:center;border:0;background:none;color:#59685b;padding:8px}.brand{margin-right:auto;gap:7px}.brand-text{font-size:19px}.brand-icon{display:none}.brand-roman{display:none}.donate-button{padding:8px 12px;font-size:11px}.donate-zh{display:none}.site-shell{display:block;padding:15px 19px 55px}.sidebar{display:flex;position:fixed;z-index:25;left:0;top:0;bottom:0;width:min(83vw,310px);padding:70px 26px 32px;overflow-y:auto;background:var(--panel);transform:translateX(-105%);transition:transform .25s;box-shadow:10px 0 40px #0001;border:0}.sidebar.is-open{transform:translateX(0)}.drawer-backdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:22;background:#26382980}.drawer-open{overflow:hidden}.hero-section{padding:27px 0 44px}.hero-section h1{font-size:29px;line-height:1.7;margin:18px 0}.hero-description{font-size:12px}.hero-decoration{font-size:95px;right:0;top:28%}.posts-section{padding-top:32px}.section-head{align-items:start;flex-wrap:wrap;margin-bottom:20px}.section-head h2{font-size:23px}.search-box{margin-left:auto}.post-grid{grid-template-columns:1fr;gap:22px}.card-art{height:170px}.card-info h3{font-size:19px}.card-excerpt{min-height:auto}.site-footer{padding:24px 20px;flex-wrap:wrap;font-size:9px}.article-wrap{padding:15px 0 65px}.article-header{padding:32px 0 16px}.article-header h1{font-size:29px}.article-summary{font-size:14px}.article-body{font-size:15px;line-height:2.15}.article-body h2{font-size:21px}.next-post{flex-wrap:wrap}}
+
+
+/* Desktop readability: changes apply only above 700px; mobile styles remain untouched. */
+@media (min-width: 701px) {
+  /* Prefer a screen-friendly Traditional Chinese sans font on Windows and macOS. */
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    color: #242c26;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  /* Avoid very fine serif strokes and pale text on desktop displays. */
+  .brand-text,
+  .sidebar-intro,
+  .sidebar-caption,
+  .hero-section h1,
+  .section-head h2,
+  .card-info h3,
+  .article-header h1,
+  .article-body,
+  .article-body h2,
+  .article-body h3,
+  .closing-note p,
+  .next-post strong {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  }
+  .hero-section h1 { font-weight: 700; }
+  .section-head h2 { font-weight: 700; }
+  .brand-text { font-weight: 700; letter-spacing: .06em; }
+
+  .hero-description { font-size: 15px; color: #475348; letter-spacing: .015em; }
+  .sidebar-intro { font-size: 17px; line-height: 1.9; color: #3e4c40; }
+  .sidebar-caption { font-size: 14px; color: #475b4b; }
+  .sidebar-note { font-size: 12px; color: #59645c; }
+  .category-link { font-size: 15px; color: #405347; }
+  .nav-label, .eyebrow, .section-kicker, .hero-overline {
+    font-size: 11px;
+    color: #5d7664;
+  }
+
+  /* Index cards: readable summaries and metadata without changing the grid. */
+  .card-info h3 { font-size: 20px; font-weight: 700; line-height: 1.55; }
+  .card-excerpt { font-size: 14px; line-height: 1.8; color: #414c44; }
+  .card-meta, .card-bottom { font-size: 12px; color: #58645b; }
+  .read-more { color: #355c3e; }
+  .search-box input { font-size: 14px; color: #252e27; }
+  .closing-note { color: #455b47; }
+
+  /* Long-form reading: larger, darker type and comfortable line spacing. */
+  .article-header h1 { font-weight: 700; }
+  .article-summary { font-size: 17px; line-height: 1.9; color: #445146; }
+  .article-body {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.95;
+    letter-spacing: .012em;
+    color: #202923;
+  }
+  .article-body h2 { font-size: 25px; line-height: 1.55; font-weight: 700; }
+  .article-body h3 { font-size: 21px; line-height: 1.55; font-weight: 700; }
+  .article-body blockquote { color: #394f3c; }
+  .article-body a { color: #25583c; text-underline-offset: 3px; }
+  .article-overline, .article-author small { color: #596a5c; }
+  .back-link, .article-footer-actions, .article-tags { font-size: 13px; }
+}
