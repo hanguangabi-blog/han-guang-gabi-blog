@@ -10,6 +10,8 @@ tags:
   - "生活觀察"
 ---
 
+![甲yeet影片縮圖：你不會被AI取代，你會被AI消失]({{ '/images/meta-youtube-thumbnail.webp' | relative_url }})
+
 [https://www.youtube.com/watch?v=1KZo5ejevck](https://www.youtube.com/watch?v=1KZo5ejevck)
 
 　　前幾天吃飯，看到甲yeet拍的這部影片，才知道現在很多社群媒體的客服都全面轉為AI，就連申訴管道也是由AI負責，這種裁判跟球員都是我的人，恐怕只有名人才能申訴成功，市井小民要回帳號的機會微乎其微。
@@ -17,6 +19,8 @@ tags:
 　　但我認為這和甲yeet畫蔚藍檔案的圖片，甚至是色圖有關。畢竟裡面的角色大部分年齡都未成年，其實這種兒童色情本來就很容易讓心智不成熟的小孩跟著效仿，認為跟圖片中的角色一樣就會有人愛，進而將自己商品化，儘管自己不希望自己的身體被當成商品鑑賞，但為了「被愛、被需要」就會勉為其難地做，正中那些戀童癖的下懷。
 
 > 我認為這個網路時代，怎麼辨識危險訊息，並且採取行動保護自己非常重要，唯有意識到這點，才能從商品跳脫，成為智人。
+
+![公視+《我12歲，你介意嗎？》節目畫面]({{ '/images/ptsplus-documentary.webp' | relative_url }})
 
 [https://www.ptsplus.tv/zh/programs/44792535-f522-493c-b455-e18f0fc12e18](https://www.ptsplus.tv/zh/programs/44792535-f522-493c-b455-e18f0fc12e18)
 
