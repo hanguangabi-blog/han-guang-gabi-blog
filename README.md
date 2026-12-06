@@ -35,7 +35,7 @@ tags:
 > 想留下的一段話。
 ```
 
-分類代碼：`pharmacy`＝藥學、`law`＝法律、`psychology`＝心理學。每篇文章目前請填入其中一個分類代碼。新增分類修改 `_data/categories.yml`。
+分類代碼：`pharmacy`＝藥學、`miscellaneous`＝隨意雜筆、`psychology`＝心理學。每篇文章目前請填入其中一個分類代碼。新增分類修改 `_data/categories.yml`。
 
 文章日期建議寫明 `+0800`（台灣時間）。**注意：這是公開儲存庫，任何檔案（包含 `_drafts`、`published: false` 的文章）都可能透過 GitHub 原始碼和歷史紀錄被其他人讀取。禁止在本儲存庫存放未公開文章、私人日記、登入資料、金鑰或任何需要保密的內容。**
 
