@@ -12,7 +12,7 @@ layout: none
   <meta property="og:title" content="寒光嘎逼｜文字與思考的角落" />
   <meta property="og:description" content="以文字保存思考，用閱讀靠近世界。" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
   <title>寒光嘎逼｜文字與思考的角落</title>
   <script src="{{ '/posts.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
   <script src="{{ '/app.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
