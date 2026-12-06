@@ -1,3 +1,6 @@
+---
+layout: none
+---
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -11,7 +14,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./styles.css" />
   <title>寒光嘎逼｜文字與思考的角落</title>
-  <script src="./posts.js" defer></script>
+  <script src="{{ '/posts.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
