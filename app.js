@@ -58,10 +58,25 @@
     categoryList.innerHTML = item("all","全部文章",posts.length,"✦") + categories.map(c => item(c.id,c.name,posts.filter(p => p.category === c.id).length,c.mark)).join("");
   }
 
+  // 自動以文章內第一張圖片作為首頁預覽圖；沒有圖片時沿用分類插畫。
+  const coverCache = new Map();
+  function firstPostImage(post) {
+    if (coverCache.has(post.slug)) return coverCache.get(post.slug);
+    const template = document.createElement("template");
+    template.innerHTML = post.content || "";
+    const src = template.content.querySelector("img[src]")?.getAttribute("src")?.trim() || "";
+    coverCache.set(post.slug, src);
+    return src;
+  }
+
   function renderCard(post) {
     const cat = categoryMap.get(post.category) || {id:"general",name:"未分類",english:"JOURNAL",mark:"文"};
+    const coverSrc = firstPostImage(post);
+    const cover = coverSrc
+      ? '<div class="card-art card-art-photo" aria-hidden="true"><img src="'+safe(coverSrc)+'" alt="" loading="lazy" decoding="async"></div>'
+      : '<div class="card-art art-'+safe(cat.id)+'" aria-hidden="true"><div class="art-ring art-ring-one"></div><div class="art-ring art-ring-two"></div><span class="art-english">'+safe(cat.english)+'</span><span class="art-symbol">'+safe(cat.mark)+'</span><span class="art-corner">H.G.G.B. ✳</span></div>';
     return '<a class="post-card" href="'+link("post",post.slug)+'" aria-label="閱讀文章：'+safe(post.title)+'">'+
-      '<div class="card-art art-'+safe(cat.id)+'" aria-hidden="true"><div class="art-ring art-ring-one"></div><div class="art-ring art-ring-two"></div><span class="art-english">'+safe(cat.english)+'</span><span class="art-symbol">'+safe(cat.mark)+'</span><span class="art-corner">H.G.G.B. ✳</span></div>'+
+      cover+
       '<div class="card-info"><div class="card-meta"><span class="category-pill">'+safe(cat.name)+'</span><time datetime="'+safe(post.date)+'">'+safe(dateText(post.date))+'</time></div>'+
       '<h3>'+safe(post.title)+'</h3><p class="card-excerpt">'+safe(post.excerpt)+'</p><div class="card-bottom"><span>'+readingMinutes(post)+' 分鐘閱讀</span><span class="read-more">閱讀全文 ↗</span></div></div></a>';
   }
