@@ -3,10 +3,10 @@
   name: 藥學
   english: PHARMACY
   mark: 藥
-- id: law
-  name: 法律
-  english: LAW
-  mark: 法
+- id: miscellaneous
+  name: 隨意雜筆
+  english: MISCELLANEOUS
+  mark: 筆
 - id: psychology
   name: 心理學
   english: PSYCHOLOGY
