@@ -129,6 +129,13 @@
       '<div class="article-rule" aria-hidden="true"><span>✳</span></div><div class="article-body">'+post.content+'</div>'+
       '<footer class="article-footer"><div class="article-tags">'+(post.tags||[]).map(t => '<span># '+safe(t)+'</span>').join("")+'</div><div class="article-footer-actions"><a href="./">← 回到首頁</a><button type="button" id="copy-article-link">複製文章連結 ↗</button></div></footer></article>'+
       (next ? '<a class="next-post" href="'+link("post",next.slug)+'"><span>繼續閱讀 <small>NEXT STORY</small></span><strong>'+safe(next.title)+'</strong><span aria-hidden="true">↗</span></a>' : '')+'</div>';
+    // Articles are injected dynamically: typeset their math after MathJax startup.
+    const articleBody = main.querySelector(".article-body");
+    const mathJax = window.MathJax;
+    if (articleBody && mathJax?.startup?.promise) {
+      mathJax.startup.promise.then(() => mathJax.typesetPromise([articleBody]))
+        .catch(error => console.warn("MathJax could not render this article:", error));
+    }
     document.getElementById("copy-article-link").addEventListener("click", async event => {
       try {
         await navigator.clipboard.writeText(location.href);
