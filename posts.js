@@ -14,6 +14,8 @@ const BLOG_POSTS = [
 {% for post in site.posts %}
   {
     slug: {{ post.slug | jsonify }},
+    sourceUrl: {{ post.path | prepend: 'https://github.com/hanguangabi-blog/han-guang-gabi-blog/blob/main/' | jsonify }},
+    canonicalUrl: {{ post.url | absolute_url | jsonify }},
     title: {{ post.title | jsonify }},
     category: {{ post.categories | first | jsonify }},
     date: {{ post.date | date: "%Y-%m-%d" | jsonify }},

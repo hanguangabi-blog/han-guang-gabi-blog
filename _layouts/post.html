@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: https:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f0">
   <meta name="description" content="{{ page.summary | default: site.description | escape }}">
@@ -73,6 +74,14 @@
           <div class="article-body">{{ content }}</div>
           <footer class="article-footer">
             <div class="article-tags">{% for tag in page.tags %}<span># {{ tag | escape }}</span>{% endfor %}</div>
+            <div class="article-provenance">
+              <strong>原文核對</strong>
+              <p>截圖或轉載文字可能經過修改，請以本站正式刊登內容與公開版本紀錄為準。</p>
+              <div class="article-provenance-links">
+                <a href="{{ page.url | absolute_url }}">本站正式原文</a>
+                <a href="https://github.com/hanguangabi-blog/han-guang-gabi-blog/blob/main/{{ page.path | escape }}" target="_blank" rel="noopener noreferrer">GitHub 原始檔與版本紀錄</a>
+              </div>
+            </div>
             <div class="article-footer-actions"><a href="{{ '/' | relative_url }}">← 回到首頁</a></div>
           </footer>
         </article>

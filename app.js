@@ -123,11 +123,19 @@
     document.title = post.title+"｜"+BLOG_CONFIG.siteName;
     document.querySelector('meta[name="description"]').setAttribute("content", post.excerpt);
     const next = posts[posts.indexOf(post)+1];
+    const canonicalUrl = String(post.canonicalUrl || location.href);
+    const sourceUrl = String(post.sourceUrl || "");
+    const provenance = '<div class="article-provenance"><strong>原文核對</strong>'+
+      '<p>截圖或轉載文字可能經過修改，請以本站正式刊登內容與公開版本紀錄為準。</p>'+
+      '<div class="article-provenance-links"><a href="'+safe(canonicalUrl)+'">本站正式原文</a>'+
+      (sourceUrl ? '<a href="'+safe(sourceUrl)+'" target="_blank" rel="noopener noreferrer">GitHub 原始檔與版本紀錄</a>' : '')+
+      '</div></div>';
+
     main.innerHTML = '<div class="article-wrap"><a class="back-link" href="'+link("category",post.category)+'">← 返回'+safe(cat.name)+'文章</a>'+
       '<article class="article"><header class="article-header"><p class="article-overline"><span>'+safe(cat.name)+'</span><span class="article-divider">/</span><time datetime="'+safe(post.date)+'">'+safe(dateText(post.date))+'</time></p>'+
       '<h1>'+safe(post.title)+'</h1><p class="article-summary">'+safe(post.excerpt)+'</p><div class="article-author"><span class="author-avatar" aria-hidden="true">✳</span><span><strong>'+safe(BLOG_CONFIG.siteName)+'</strong><small>'+readingMinutes(post)+' 分鐘閱讀</small></span></div></header>'+
       '<div class="article-rule" aria-hidden="true"><span>✳</span></div><div class="article-body">'+post.content+'</div>'+
-      '<footer class="article-footer"><div class="article-tags">'+(post.tags||[]).map(t => '<span># '+safe(t)+'</span>').join("")+'</div><div class="article-footer-actions"><a href="./">← 回到首頁</a><button type="button" id="copy-article-link">複製文章連結 ↗</button></div></footer></article>'+
+      '<footer class="article-footer"><div class="article-tags">'+(post.tags||[]).map(t => '<span># '+safe(t)+'</span>').join("")+'</div>'+provenance+'<div class="article-footer-actions"><a href="./">← 回到首頁</a><button type="button" id="copy-article-link">複製文章連結 ↗</button></div></footer></article>'+
       (next ? '<a class="next-post" href="'+link("post",next.slug)+'"><span>繼續閱讀 <small>NEXT STORY</small></span><strong>'+safe(next.title)+'</strong><span aria-hidden="true">↗</span></a>' : '')+'</div>';
     // Articles are injected dynamically: typeset their math after MathJax startup.
     const articleBody = main.querySelector(".article-body");

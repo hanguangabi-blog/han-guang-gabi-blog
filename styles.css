@@ -76,3 +76,12 @@
   .article-overline, .article-author small { color: #596a5c; }
   .back-link, .article-footer-actions, .article-tags { font-size: 13px; }
 }
+
+/* Reader-facing links to verify the published original and GitHub history. */
+.article-provenance{margin:20px 0 12px;padding:17px 19px;border:1px solid var(--line);border-radius:10px;background:#f3f4ee;color:#465349;font:400 13px/1.8 var(--sans)}
+.article-provenance strong{font-size:13px;font-weight:700;color:#344a39}
+.article-provenance p{margin:6px 0 9px}
+.article-provenance-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.article-provenance a{color:#366b48;text-decoration:underline;text-underline-offset:3px}
+/* Previously inline in the MathJax include. */
+.article-body mjx-container[display="true"]{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.35em 0}
