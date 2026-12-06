@@ -13,7 +13,7 @@ blog:
   site_name: "寒光嘎逼"
   tagline: "讓知識成為光，讓文字留下溫度。"
   description: "藥學、隨筆、心理學，與那些值得反覆思考的日常。"
-  donation_url: "" # 完成收款平台申請後填入 https:// 開頭的網址
+  donation_url: "https://portaly.cc/hanguangabi/support"
 defaults:
   - scope:
       path: ""
