@@ -65,7 +65,7 @@
               <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>
             </p>
             <h1>{{ page.title | escape }}</h1>
-            <p class="article-summary">{{ page.summary | escape }}</p>
+            <div class="article-summary">{{ page.summary | markdownify }}</div>
             <div class="article-author"><span class="author-avatar" aria-hidden="true">✳</span>
               <span><strong>寒光嘎逼</strong><small>閱讀文章</small></span>
             </div>
