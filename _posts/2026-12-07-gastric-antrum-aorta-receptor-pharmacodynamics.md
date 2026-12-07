@@ -50,10 +50,19 @@ tags:
 
 ### 1. Phentolamine：阻斷 α1／α2，削弱收縮<u>主路徑</u>
 
+![圖 3-2：主動脈對照組]({{ '/images/aorta-3-2.webp' | relative_url }})
+
+*圖 3-2　主動脈對照組。*
+
+![圖 3-3：預添加 Phentolamine]({{ '/images/aorta-3-3.webp' | relative_url }})
+
+*圖 3-3　預添加 Phentolamine。*
 　　Phentolamine是**非選擇性 α1/α2 受體拮抗劑**。與無預處理的圖 3-2 相較，圖 3-3 的 Adr 低至中等濃度區段（實驗標示約 `-5` 到 `-3`）收縮較不明顯，
 **符合 α 受體參與主動脈收縮的預期**。
 
 ### 2. Propranolol：阻斷 β1／β2，整體圖形接近對照
+
+![圖 3-4：預添加 Propranolol]({{ '/images/aorta-3-4.webp' | relative_url }})
 
 　　Propranolol是**非選擇性 β1／β2 受體拮抗劑**。圖 3-4 的收縮型態大致接近對照組 3-2，並未出現如 Phentolamine 預處理那樣明顯的收縮減弱。
 **補充**：在 `Adr -5, 3 μL` 附近出現的微幅上升，**可能**與抑制 β2 的舒張作用有關。
