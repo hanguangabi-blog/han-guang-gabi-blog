@@ -85,3 +85,13 @@
 .article-provenance a{color:#366b48;text-decoration:underline;text-underline-offset:3px}
 /* Previously inline in the MathJax include. */
 .article-body mjx-container[display="true"]{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.35em 0}
+/* Keep bold text in articles the same color as ordinary text, not green. */
+.article-body strong,
+.article-body b {
+  color: var(--ink);
+  font-weight: 700;
+}
+@media (min-width: 701px) {
+  .article-body strong,
+  .article-body b { color: #202923; }
+}
