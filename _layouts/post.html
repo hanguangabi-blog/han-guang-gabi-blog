@@ -66,11 +66,11 @@
             </p>
             <h1>{{ page.title | escape }}</h1>
             <div class="article-summary">{{ page.summary | markdownify }}</div>
-            <div class="article-author"><span class="author-avatar" aria-hidden="true">✳</span>
+            <div class="article-author"><span class="author-avatar" aria-hidden="true"></span>
               <span><strong>寒光嘎逼</strong><small>閱讀文章</small></span>
             </div>
           </header>
-          <div class="article-rule" aria-hidden="true"><span>✳</span></div>
+          <div class="article-rule" aria-hidden="true"><span></span></div>
           <div class="article-body">{{ content }}</div>
           <footer class="article-footer">
             <div class="article-tags">{% for tag in page.tags %}<span># {{ tag | escape }}</span>{% endfor %}</div>
