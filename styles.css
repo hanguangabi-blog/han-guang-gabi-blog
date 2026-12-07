@@ -105,3 +105,6 @@
 /* Previous/next article navigation: match the site's muted green accent. */
 .next-post strong { color: #657f6c; }
 .next-post:hover strong, .next-post:focus-visible strong { color: #405c46; }
+/* Render Markdown emphasis in article summaries on both page layouts. */
+.article-summary p { margin: 0; }
+.article-summary em, .card-excerpt em { font-style: italic; }
