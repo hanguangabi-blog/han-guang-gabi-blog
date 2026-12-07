@@ -12,7 +12,7 @@ tags:
 
 ![甲yeet影片縮圖：你不會被AI取代，你會被AI消失]({{ '/images/meta-youtube-thumbnail.webp' | relative_url }})
 
-[https://www.youtube.com/watch?v=1KZo5ejevck](https://www.youtube.com/watch?v=1KZo5ejevck)
+[延伸閱讀：甲yeet影片縮圖：你不會被AI取代，你會被AI消失](https://www.youtube.com/watch?v=1KZo5ejevck)
 
 　　前幾天吃飯，看到甲yeet拍的這部影片，才知道現在很多社群媒體的客服都全面轉為AI，就連申訴管道也是由AI負責，這種裁判跟球員都是我的人，恐怕只有名人才能申訴成功，市井小民要回帳號的機會微乎其微。
 
@@ -22,7 +22,7 @@ tags:
 
 ![公視+《我12歲，你介意嗎？》節目畫面]({{ '/images/ptsplus-documentary.webp' | relative_url }})
 
-[https://www.ptsplus.tv/zh/programs/44792535-f522-493c-b455-e18f0fc12e18](https://www.ptsplus.tv/zh/programs/44792535-f522-493c-b455-e18f0fc12e18)
+[延伸閱讀：公視+《我12歲，你介意嗎？》](https://www.ptsplus.tv/zh/programs/44792535-f522-493c-b455-e18f0fc12e18)
 
 ## 使用希伯來文進行帳號復權申訴，有助於提升帳號復權率?
 
