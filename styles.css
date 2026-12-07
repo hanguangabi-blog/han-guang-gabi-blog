@@ -95,3 +95,10 @@
   .article-body strong,
   .article-body b { color: #202923; }
 }
+/*行內 code 樣式*/
+.article-body code {
+  background: #f1f2ee;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.95em;
+}
