@@ -14,8 +14,8 @@
   })[c]);
   // Escape raw summary text first; then support safe inline Markdown emphasis.
   const formatSummary = value => safe(value)
-    .replace(/\\*\\*([^*\\n]+)\\*\\*/g, "<strong>$1</strong>")
-    .replace(/\\*([^*\\n]+)\\*/g, "<em>$1</em>");
+    .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
   const link = (key, val) => val ? "?" + key + "=" + encodeURIComponent(val) : "./";
   const dateText = value => {
     const date = new Date(value + "T00:00:00");
