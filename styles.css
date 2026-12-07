@@ -108,3 +108,35 @@
 /* Render Markdown emphasis in article summaries on both page layouts. */
 .article-summary p { margin: 0; }
 .article-summary em, .card-excerpt em { font-style: italic; }
+
+/* Mobile-only decorative starburst: match the soft reference graphic without font glyphs. */
+@media (max-width: 700px) {
+  .hero-decoration {
+    width: 170px;
+    height: 170px;
+    top: 19%;
+    right: -22px;
+    font-size: 0;
+    line-height: 0;
+    background: url("images/mobile-sunburst.svg") center / contain no-repeat;
+    opacity: .78;
+    pointer-events: none;
+  }
+  .hero-overline .overline-dot,
+  .closing-star {
+    display: inline-block;
+    background: url("images/mobile-sunburst.svg") center / contain no-repeat;
+    font-size: 0;
+    line-height: 0;
+    vertical-align: middle;
+  }
+  .hero-overline .overline-dot {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+  }
+  .closing-star {
+    width: 36px;
+    height: 36px;
+  }
+}
