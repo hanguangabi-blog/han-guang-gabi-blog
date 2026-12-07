@@ -102,3 +102,6 @@
   border-radius: 5px;
   font-size: 0.95em;
 }
+/* Previous/next article navigation: match the site's muted green accent. */
+.next-post strong { color: #657f6c; }
+.next-post:hover strong, .next-post:focus-visible strong { color: #405c46; }
