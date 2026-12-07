@@ -12,6 +12,10 @@
   const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
   })[c]);
+  // Escape raw summary text first; then support safe inline Markdown emphasis.
+  const formatSummary = value => safe(value)
+    .replace(/\\*\\*([^*\\n]+)\\*\\*/g, "<strong>$1</strong>")
+    .replace(/\\*([^*\\n]+)\\*/g, "<em>$1</em>");
   const link = (key, val) => val ? "?" + key + "=" + encodeURIComponent(val) : "./";
   const dateText = value => {
     const date = new Date(value + "T00:00:00");
@@ -78,7 +82,7 @@
     return '<a class="post-card" href="'+link("post",post.slug)+'" aria-label="閱讀文章：'+safe(post.title)+'">'+
       cover+
       '<div class="card-info"><div class="card-meta"><span class="category-pill">'+safe(cat.name)+'</span><time datetime="'+safe(post.date)+'">'+safe(dateText(post.date))+'</time></div>'+
-      '<h3>'+safe(post.title)+'</h3><p class="card-excerpt">'+safe(post.excerpt)+'</p><div class="card-bottom"><span>'+readingMinutes(post)+' 分鐘閱讀</span><span class="read-more">閱讀全文 ↗</span></div></div></a>';
+      '<h3>'+safe(post.title)+'</h3><p class="card-excerpt">'+formatSummary(post.excerpt)+'</p><div class="card-bottom"><span>'+readingMinutes(post)+' 分鐘閱讀</span><span class="read-more">閱讀全文 ↗</span></div></div></a>';
   }
 
   function filteredPosts(term) {
@@ -133,7 +137,7 @@
 
     main.innerHTML = '<div class="article-wrap"><a class="back-link" href="'+link("category",post.category)+'">← 返回'+safe(cat.name)+'文章</a>'+
       '<article class="article"><header class="article-header"><p class="article-overline"><span>'+safe(cat.name)+'</span><span class="article-divider">/</span><time datetime="'+safe(post.date)+'">'+safe(dateText(post.date))+'</time></p>'+
-      '<h1>'+safe(post.title)+'</h1><p class="article-summary">'+safe(post.excerpt)+'</p><div class="article-author"><span class="author-avatar" aria-hidden="true">✳</span><span><strong>'+safe(BLOG_CONFIG.siteName)+'</strong><small>'+readingMinutes(post)+' 分鐘閱讀</small></span></div></header>'+
+      '<h1>'+safe(post.title)+'</h1><p class="article-summary">'+formatSummary(post.excerpt)+'</p><div class="article-author"><span class="author-avatar" aria-hidden="true">✳</span><span><strong>'+safe(BLOG_CONFIG.siteName)+'</strong><small>'+readingMinutes(post)+' 分鐘閱讀</small></span></div></header>'+
       '<div class="article-rule" aria-hidden="true"><span>✳</span></div><div class="article-body">'+post.content+'</div>'+
       '<footer class="article-footer"><div class="article-tags">'+(post.tags||[]).map(t => '<span># '+safe(t)+'</span>').join("")+'</div>'+provenance+'<div class="article-footer-actions"><a href="./">← 回到首頁</a><button type="button" id="copy-article-link">複製文章連結 ↗</button></div></footer></article>'+
       (next ? '<a class="next-post" href="'+link("post",next.slug)+'"><span>繼續閱讀 <small>NEXT STORY</small></span><strong>'+safe(next.title)+'</strong><span aria-hidden="true">↗</span></a>' : '')+'</div>';
