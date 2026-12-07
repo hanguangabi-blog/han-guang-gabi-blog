@@ -140,3 +140,31 @@
     height: 36px;
   }
 }
+
+/* Article author + divider: calm sage sunburst instead of OS-specific emoji. */
+.author-avatar::before,
+.article-rule span::before {
+  content: "";
+  display: block;
+  background-color: #b1c0b1;
+  -webkit-mask: url("images/mobile-sunburst.svg") center / contain no-repeat;
+  mask: url("images/mobile-sunburst.svg") center / contain no-repeat;
+}
+.author-avatar::before {
+  width: 25px;
+  height: 25px;
+}
+.article-rule span {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 32px;
+  padding: 0;
+  top: -16px;
+  background: var(--bg);
+}
+.article-rule span::before {
+  width: 23px;
+  height: 23px;
+  background-color: #c0cbbd;
+}
