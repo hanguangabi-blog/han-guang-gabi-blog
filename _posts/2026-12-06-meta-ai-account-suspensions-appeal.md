@@ -3,7 +3,7 @@ title: "meta利用AI停權可疑帳號，也令真人帳號權益受損"
 date: 2026-12-06 11:24:00 +0800
 categories:
   - miscellaneous
-summary: "希伯來文有益於爭取帳號復權?。"
+summary: "希伯來文有益於爭取帳號復權?"
 tags:
   - "甲yeet"
   - "meta"
