@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" aria-hidden="true">
+  <title>淡綠色放射狀星芒</title>
+  <g fill="none" stroke="#e4e8df" stroke-width="11" stroke-linecap="butt">
+    <path d="M110 110V12" transform="rotate(0 110 110)"/>
+    <path d="M110 110V12" transform="rotate(22.5 110 110)"/>
+    <path d="M110 110V12" transform="rotate(45 110 110)"/>
+    <path d="M110 110V12" transform="rotate(67.5 110 110)"/>
+    <path d="M110 110V12" transform="rotate(90 110 110)"/>
+    <path d="M110 110V12" transform="rotate(112.5 110 110)"/>
+    <path d="M110 110V12" transform="rotate(135 110 110)"/>
+    <path d="M110 110V12" transform="rotate(157.5 110 110)"/>
+    <path d="M110 110V12" transform="rotate(180 110 110)"/>
+    <path d="M110 110V12" transform="rotate(202.5 110 110)"/>
+    <path d="M110 110V12" transform="rotate(225 110 110)"/>
+    <path d="M110 110V12" transform="rotate(247.5 110 110)"/>
+    <path d="M110 110V12" transform="rotate(270 110 110)"/>
+    <path d="M110 110V12" transform="rotate(292.5 110 110)"/>
+    <path d="M110 110V12" transform="rotate(315 110 110)"/>
+    <path d="M110 110V12" transform="rotate(337.5 110 110)"/>
+  </g>
+</svg>
