@@ -57,6 +57,7 @@ tags:
 ![圖 3-3：預添加 Phentolamine]({{ '/images/aorta-3-3.webp' | relative_url }})
 
 *圖 3-3　預添加 Phentolamine。*
+
 　　Phentolamine是**非選擇性 α1/α2 受體拮抗劑**。與無預處理的圖 3-2 相較，圖 3-3 的 Adr 低至中等濃度區段（實驗標示約 `-5` 到 `-3`）收縮較不明顯，
 **符合 α 受體參與主動脈收縮的預期**。
 
