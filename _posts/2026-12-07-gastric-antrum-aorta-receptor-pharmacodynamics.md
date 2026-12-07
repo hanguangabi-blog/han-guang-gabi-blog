@@ -65,6 +65,8 @@ tags:
 
 ![圖 3-4：預添加 Propranolol]({{ '/images/aorta-3-4.webp' | relative_url }})
 
+*圖 3-4　預添加 Propranolol。*
+
 　　Propranolol是**非選擇性 β1／β2 受體拮抗劑**。圖 3-4 的收縮型態大致接近對照組 3-2，並未出現如 Phentolamine 預處理那樣明顯的收縮減弱。
 **補充**：在 `Adr -5, 3 μL` 附近出現的微幅上升，**可能**與抑制 β2 的舒張作用有關。
 
@@ -89,4 +91,4 @@ tags:
 - [DailyMed — Verapamil hydrochloride](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f665d08-e1e4-422a-88c2-d8834abf9e1a)：L 型鈣離子通道抑制。
 - [Adrenergic β receptor response in rat thoracic aorta](https://pmc.ncbi.nlm.nih.gov/articles/PMC5863045/)：大鼠主動脈 β 受體反應與實驗條件。
 
-*文中提及的圖 2-1 至 2-4、圖 3-2 至 3-4 為 2026 年 12 月 7 日課堂的原始實驗記錄，目前圖片待補。本文為學習筆記，不作為臨床用藥建議。*
+*圖 3-2 至 3-4 為 2026 年 12 月 7 日課堂的原始實驗記錄；圖 2-1 至 2-4 尚待補圖。本文為學習筆記，不作為臨床用藥建議。*
