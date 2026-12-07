@@ -99,7 +99,7 @@
 .article-body code {
   background: #e4ebdd;
   padding: 2px 6px;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 0.95em;
 }
 /* Previous/next article navigation: match the site's muted green accent. */
