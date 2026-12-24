@@ -1,0 +1,88 @@
+name: Verify Jekyll Pages
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Jekyll site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Verify published HTML and metadata
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlparse
+          import json
+          import xml.etree.ElementTree as ET
+
+          root = Path("_site")
+          base = "/han-guang-gabi-blog"
+          class Page(HTMLParser):
+              def __init__(self, path):
+                  super().__init__()
+                  self.meta = {}
+                  self.links = {}
+                  self.cards = []
+                  self.scripts = []
+                  self.ld = []
+                  self.inside_ld = False
+                  self.body = False
+                  self.feed(path.read_text())
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "meta":
+                      self.meta[a.get("property", a.get("name"))] = a.get("content")
+                  elif tag == "link":
+                      self.links[a.get("rel")] = a.get("href")
+                  elif tag == "a" and "post-card" in a.get("class", "").split():
+                      self.cards.append(a)
+                  elif tag == "script":
+                      if "src" in a:
+                          self.scripts.append(a["src"])
+                      self.inside_ld = a.get("type") == "application/ld+json"
+                      if self.inside_ld: self.ld.append("")
+                  elif tag == "div" and "article-body" in a.get("class", "").split():
+                      self.body = True
+              def handle_data(self, data):
+                  if self.inside_ld: self.ld[-1] += data
+              def handle_endtag(self, tag):
+                  if tag == "script": self.inside_ld = False
+          def local_path(url):
+              path = urlparse(url).path
+              assert path.startswith(base + "/"), url
+              return root / path[len(base)+1:]
+          def check_seo(page):
+              for name in ("description","og:title","og:description","og:url","og:image","twitter:card"):
+                  assert page.meta.get(name), name
+              assert page.links["canonical"] == page.meta["og:url"]
+              assert local_path(page.meta["og:image"]).is_file()
+              assert len(page.ld) == 1
+              return json.loads(page.ld[0])
+          home = Page(root/"index.html")
+          assert check_seo(home)["@type"] == "Blog"
+          assert not any("posts.js" in s or "mathjax" in s.lower() for s in home.scripts)
+          sitemap = ET.parse(root/"sitemap.xml")
+          urls = {e.text for e in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          for card in home.cards:
+              article = Page(local_path(card["href"])/"index.html")
+              assert article.body and check_seo(article)["@type"] == "BlogPosting"
+              assert article.links["canonical"] in urls
+              assert article.meta["og:type"] == "article"
+              assert card["data-slug"] and card["data-search"]
+          assert len(urls) == len(home.cards) + 1
+          print(f"Verified homepage and {len(home.cards)} article pages, share images, sitemap and metadata")
+          PY

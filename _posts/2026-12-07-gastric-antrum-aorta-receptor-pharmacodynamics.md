@@ -10,6 +10,11 @@ tags:
   - "受體"
   - "平滑肌"
   - "實驗札記"
+cover: "/images/aorta-3-2.webp"
+social_image: "/images/social-pharmacodynamics.png"
+social_image_width: 1200
+social_image_height: 630
+math: true
 ---
 
 * 胃竇（gastric antrum）平滑肌：Ach引起收縮

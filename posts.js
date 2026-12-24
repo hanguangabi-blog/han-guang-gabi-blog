@@ -1,7 +1,7 @@
 ---
 layout: none
 ---
-/* 由 Jekyll 自動從 _posts/*.md 產生，不必手動編輯文章資料。 */
+/* 由 Jekyll 自動產生相容用的文章中繼資料；首頁不再載入本檔。 */
 /* 網站資訊／Donate：_config.yml；分類：_data/categories.yml。 */
 const BLOG_CONFIG = {
   siteName: {{ site.blog.site_name | jsonify }},
@@ -21,7 +21,7 @@ const BLOG_POSTS = [
     date: {{ post.date | date: "%Y-%m-%d" | jsonify }},
     excerpt: {{ post.summary | jsonify }},
     tags: {{ post.tags | jsonify }},
-    content: {{ post.content | markdownify | jsonify }}
+    cover: {{ post.cover | jsonify }}
   }{% unless forloop.last %},{% endunless %}
 {% endfor %}
 ];

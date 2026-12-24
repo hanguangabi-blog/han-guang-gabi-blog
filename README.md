@@ -12,7 +12,7 @@
 1. 開啟 [`_posts` 資料夾](https://github.com/hanguangabi-blog/han-guang-gabi-blog/tree/main/_posts)。
 2. 點 **Add file → Create new file**，使用檔名 `YYYY-MM-DD-英文標題.md`，例如 `2026-12-06-my-first-story.md`。檔名中的英文標題請用小寫英文、數字和連字號，不要和現有文章重複。
 3. 複製下方範本，把標題、日期、分類、摘要和文章內容換成自己的文字。
-4. 按 **Commit changes**。網站會重新建置，首頁會自動新增預覽卡片，點進去就能閱讀全文。
+4. 按 **Commit changes**。網站會重新建置，首頁會自動新增預覽卡片，點進去就會開啟獨立文章頁面。
 
 ```markdown
 ---
@@ -21,6 +21,10 @@ date: 2026-12-06 12:00:00 +0800
 categories:
   - pharmacy
 summary: "這裡填寫首頁預覽摘要。"
+# 以下三項可選；不使用時可省略
+# cover: "/images/my-cover.webp"
+# social_image: "/images/my-share.png"
+# math: false  # 確定不含公式時，可關閉公式載入
 tags:
   - 藥學
   - 學習心得
@@ -43,12 +47,17 @@ tags:
 
 ### 圖片及內容編輯
 
-把圖片放進網站根目錄的 `images/`，Markdown 內使用 `![替代文字](images/圖片名稱.jpg)`。目前首頁以 `?post=英文標題` 顯示全文；Jekyll 同時產生獨立文章網址 `/articles/英文標題/`。修改已發表文章時，直接修改原來的 `_posts/*.md` 檔案，保留檔名以免舊連結失效。
+把圖片放進網站根目錄的 `images/`，Markdown 內請使用 `![替代文字]({{ '/images/圖片名稱.jpg' | relative_url }})`，確保獨立文章頁的圖片也能正確顯示。首頁直接連結到 `/articles/英文標題/`；既有 `?post=英文標題` 網址仍會透過 JavaScript 自動跳轉。修改已發表文章時，直接修改原來的 `_posts/*.md` 檔案，保留檔名以免舊連結失效。
 
 **其他設定：**
 - 網站名稱、簡介和 Donate 網址：`_config.yml` 裡的 `blog`。
 - 分類名稱和卡片裝飾文字：`_data/categories.yml`。
-- `posts.js` 由 Jekyll 自動生成，請不要手動新增文章到裡面。
+- 首頁由 Jekyll 直接產生 HTML 文章卡片；不再下載全文 JSON 或 JavaScript。分類與搜尋在已呈現的卡片上執行。
+- `cover` 可指定首頁卡片封面（網站根目錄相對路徑，例如 `/images/my-cover.webp`）；未設定時嘗試使用文章首圖，無首圖則保留分類裝飾。
+- `social_image` 可指定社群分享封面，建議使用自有的 1200×630 PNG/JPEG；未指定則使用 `_config.yml` 的網站預設圖。文章的標題、摘要與正式網址會自動輸出至 Open Graph、Twitter Card 和結構化資料。
+- 首頁不會載入 MathJax；文章頁預設支援公式，不含公式的文章可加上 `math: false` 關閉。
+- Sitemap（網站地圖）：https://hanguangabi-blog.github.io/han-guang-gabi-blog/sitemap.xml，可選擇提交至搜尋引擎。
+- `posts.js` 只保留相容用中繼資料，由 Jekyll 自動生成，不再由首頁載入。
 - `published: false` 只控制 Jekyll 網站呈現，**不會保護公開 GitHub 上的原始文章**；需要保密的草稿不要上傳至此。
 - 已部署的網站不會有密碼管理後台，文章由 GitHub 儲存庫維護。不要將私密資料、付款金鑰或未授權內容放進公開儲存庫。
 

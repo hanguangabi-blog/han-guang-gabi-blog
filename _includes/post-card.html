@@ -1,0 +1,32 @@
+{% assign category_id = include.post.categories | first %}
+{% assign category = site.data.categories | where: 'id', category_id | first %}
+{% assign summary = include.post.summary | default: include.post.excerpt | markdownify %}
+{% assign search_summary = summary | strip_html | normalize_whitespace %}
+{% assign cover = include.post.cover %}
+{% if cover %}
+  {% assign cover_url = cover | relative_url %}
+{% elsif include.post.content contains '<img ' %}
+  {% assign first_img = include.post.content | split: '<img ' %}
+  {% assign first_img = first_img[1] | split: '>' | first %}
+  {% if first_img contains 'src="' %}
+    {% assign cover_url = first_img | split: 'src="' %}
+    {% assign cover_url = cover_url[1] | split: '"' | first %}
+    {% assign cover_start = cover_url | slice: 0, 1 %}
+    {% unless cover_start == '/' or cover_url contains '://' %}{% assign cover_url = cover_url | relative_url %}{% endunless %}
+  {% else %}{% assign cover_url = '' %}{% endif %}
+{% else %}{% assign cover_url = '' %}{% endif %}
+{% assign reading_chars = include.post.content | strip_html | normalize_whitespace | remove: ' ' | size %}
+{% assign reading_minutes = reading_chars | divided_by: 400.0 | ceil | at_least: 1 %}
+<a class="post-card" href="{{ include.post.url | relative_url }}" data-slug="{{ include.post.slug | escape }}" data-category="{{ category_id | escape }}" data-search="{{ include.post.title | escape }} {{ search_summary | escape }} {{ include.post.tags | join: ' ' | escape }}" aria-label="閱讀文章：{{ include.post.title | escape }}">
+  {% if cover_url and cover_url != '' %}
+    <div class="card-art card-art-photo" aria-hidden="true"><img src="{{ cover_url | escape }}" alt="" loading="lazy" decoding="async"></div>
+  {% else %}
+    <div class="card-art art-{{ category_id | default: 'general' | escape }}" aria-hidden="true"><div class="art-ring art-ring-one"></div><div class="art-ring art-ring-two"></div><span class="art-english">{{ category.english | default: 'JOURNAL' | escape }}</span><span class="art-symbol">{{ category.mark | default: '文' | escape }}</span><span class="art-corner">H.G.G.B. ✳</span></div>
+  {% endif %}
+  <div class="card-info">
+    <div class="card-meta"><span class="category-pill">{{ category.name | default: '未分類' | escape }}</span><time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%Y年%m月%d日' }}</time></div>
+    <h3>{{ include.post.title | escape }}</h3>
+    <div class="card-excerpt">{{ summary }}</div>
+    <div class="card-bottom"><span>{{ reading_minutes }} 分鐘閱讀</span><span class="read-more">閱讀全文 ↗</span></div>
+  </div>
+</a>
