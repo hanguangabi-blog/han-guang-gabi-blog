@@ -8,6 +8,11 @@ tags:
   - "甲yeet"
   - "meta"
   - "生活觀察"
+cover: "/images/meta-youtube-thumbnail.webp"
+social_image: "/images/social-meta-ai.png"
+social_image_width: 1200
+social_image_height: 630
+math: true
 ---
 
 ![甲yeet影片縮圖：你不會被AI取代，你會被AI消失]({{ '/images/meta-youtube-thumbnail.webp' | relative_url }})

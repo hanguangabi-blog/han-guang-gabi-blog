@@ -1,0 +1,30 @@
+<aside id="sidebar" class="sidebar" aria-label="網站分類與資訊">
+      <div class="sidebar-top">
+        <p class="eyebrow">READ &amp; REFLECT</p>
+        <p class="sidebar-intro">那些值得反覆思考的事，<br>都值得好好寫下。</p>
+      </div>
+      <nav class="category-nav" aria-label="文章分類">
+        <p class="nav-label">探索分類 <span>EXPLORE</span></p>
+        <div id="category-list" class="category-list">
+          {% assign current_category = page.categories | first %}
+          <a data-category="all" data-name="所有文章" data-english="ALL POSTS" class="category-link{% unless current_category %} active{% endunless %}" href="{{ '/' | relative_url }}"{% unless current_category %} aria-current="page"{% endunless %}>
+            <span class="category-left"><span class="category-icon" aria-hidden="true">✦</span>全部文章</span><span class="category-count">{{ site.posts.size }}</span>
+          </a>
+          {% for category in site.data.categories %}
+            {% assign category_count = 0 %}
+            {% for item in site.posts %}
+              {% assign item_category = item.categories | first %}
+              {% if item_category == category.id %}{% assign category_count = category_count | plus: 1 %}{% endif %}
+            {% endfor %}
+            <a data-category="{{ category.id | escape }}" data-name="{{ category.name | escape }}" data-english="{{ category.english | escape }}" class="category-link{% if current_category == category.id %} active{% endif %}" href="{{ '/' | relative_url }}?category={{ category.id | url_encode }}">
+              <span class="category-left"><span class="category-icon" aria-hidden="true">{{ category.mark | escape }}</span>{{ category.name | escape }}</span><span class="category-count">{{ category_count }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-rule"></div>
+        <p class="sidebar-caption">「在知識裡追問答案，<br>在日常裡保存感受。」</p>
+        <p class="sidebar-note">一個關於知識、觀察與生活的文字角落。</p>
+      </div>
+    </aside>

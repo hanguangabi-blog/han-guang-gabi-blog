@@ -168,3 +168,17 @@
   height: 23px;
   background-color: #c0cbbd;
 }
+
+
+/* Static HTML article index and progressively enhanced interactions. */
+[hidden] { display: none !important; }
+.card-excerpt p { margin: 0; }
+.search-box:focus-within { outline: 2px solid #a0bd97; outline-offset: 3px; }
+@media (max-width: 700px) {
+  html:not(.js) .menu-toggle { display: none; }
+  html:not(.js) .sidebar {
+    position: static; transform: none; width: auto; min-height: 0;
+    box-shadow: none; padding: 12px 0; margin-bottom: 20px;
+  }
+  html:not(.js) .sidebar-top, html:not(.js) .sidebar-bottom { display: none; }
+}
